@@ -1,0 +1,26 @@
+{
+  "name": "typescript-vite-fastify-stream-chat-demo",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c green,blue \"pnpm run dev:api\" \"pnpm run dev:web\"",
+    "dev:api": "tsx watch server/index.ts",
+    "dev:web": "vite --host --open",
+    "build": "pnpm run build:server && pnpm run build:web",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build:web": "tsc -p tsconfig.json && vite build",
+    "preview": "vite preview --host",
+    "serve:api": "node dist-server/index.js"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "concurrently": "^9.2.1",
+    "tsx": "^4.21.0",
+    "typescript": "~6.0.2",
+    "vite": "^6.4.2"
+  },
+  "dependencies": {
+    "fastify": "^5.8.5"
+  }
+}
